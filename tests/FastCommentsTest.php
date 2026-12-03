@@ -22,9 +22,10 @@ class FastCommentsTest extends TestCase
         $this->assertJson($token);
         
         $decoded = json_decode($token);
-        $this->assertEquals('testuser', $decoded->username);
-        $this->assertEquals('test@example.com', $decoded->email);
-        $this->assertEquals('https://example.com/avatar.png', $decoded->avatar);
+        $this->assertEquals(['simpleSSOUser'], array_keys(get_object_vars($decoded)));
+        $this->assertEquals('testuser', $decoded->simpleSSOUser->username);
+        $this->assertEquals('test@example.com', $decoded->simpleSSOUser->email);
+        $this->assertEquals('https://example.com/avatar.png', $decoded->simpleSSOUser->avatar);
     }
     
     public function testSecureSSO()

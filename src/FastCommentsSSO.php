@@ -91,7 +91,7 @@ class FastCommentsSSO
         if ($this->secureSSOPayload !== null) {
             return json_encode($this->secureSSOPayload);
         }
-        return json_encode($this->simpleSSOUserData);
+        return json_encode(['simpleSSOUser' => $this->simpleSSOUserData]);
     }
 
     /**
